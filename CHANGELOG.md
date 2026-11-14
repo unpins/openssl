@@ -6,7 +6,7 @@
 
 ### Changed
 
-- Updated to OpenSSL 3.6.3.
+- Updated to OpenSSL 3.6.4.
 - The Windows binary is now built by the same compiler as the Linux and macOS
   ones. It is about 8% smaller (21.7 MB to 19.9 MB); `version`, a SHA-256
   digest, an Ed25519 key and an AES round trip were checked under Wine.

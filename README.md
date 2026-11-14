@@ -57,8 +57,7 @@ The [Releases](https://github.com/unpins/openssl/releases) page has standalone b
 
 ## Build notes
 
-- **Windows** is an `openssl.exe` cross-compiled with mingw-w64 (OpenSSL is
-  portable C and builds cleanly for it).
+- **Windows:** built with mingw-w64.
 - **Only the `openssl` binary ships.** nixpkgs also installs `c_rehash`, a Perl
   script with a `/nix/store` shebang that can't run standalone — it's dropped;
   `openssl rehash` does the same job.
@@ -84,11 +83,13 @@ The [Releases](https://github.com/unpins/openssl/releases) page has standalone b
   usual and take precedence. Otherwise, `UNPIN_CA_FALLBACK=force` uses only the
   embedded roots, and `UNPIN_CA_FALLBACK=off` never uses them (on Windows it
   leaves just the system root store).
-- **No upstream features are disabled.** Certificate Transparency
-  (`s_client -ct`) stays on — nixpkgs turns it off on static builds only because
-  it bakes a `/nix/store` CTLOG_FILE path in, but the OPENSSLDIR retarget above
-  already moves that to `/etc/ssl/ct_log_list.cnf`, so we keep it. The only
-  flags forced off are inherent to static linking and lose no functionality:
+- **Not included** on Linux: asynchronous jobs (`speed -async_jobs`), which
+  need `ucontext`; musl has none, and nixpkgs turns them off for musl builds.
+- **Certificate Transparency** (`s_client -ct`) stays on — nixpkgs turns it
+  off on static builds only because it bakes a `/nix/store` CTLOG_FILE path in,
+  but the OPENSSLDIR retarget above already moves that to
+  `/etc/ssl/ct_log_list.cnf`, so we keep it. The only flags forced off are
+  inherent to static linking and lose no functionality:
   `no-shared` (we ship one self-contained binary) and `no-module` (engines/providers
   can't be `dlopen`ed from a static musl binary, so they're compiled in instead
   — e.g. the legacy algorithms are still reachable with `-provider legacy`).
