@@ -58,8 +58,7 @@ The [Releases](https://github.com/unpins/openssl/releases) page has standalone b
 ## Build notes
 
 - **Windows** is an `openssl.exe` cross-compiled with mingw-w64 (OpenSSL is
-  portable C and builds cleanly for it); it imports only Windows system DLLs
-  (`KERNEL32`, `WS2_32`, `CRYPT32`, …) and ships no companion DLLs.
+  portable C and builds cleanly for it).
 - **Only the `openssl` binary ships.** nixpkgs also installs `c_rehash`, a Perl
   script with a `/nix/store` shebang that can't run standalone — it's dropped;
   `openssl rehash` does the same job.
@@ -90,6 +89,6 @@ The [Releases](https://github.com/unpins/openssl/releases) page has standalone b
   it bakes a `/nix/store` CTLOG_FILE path in, but the OPENSSLDIR retarget above
   already moves that to `/etc/ssl/ct_log_list.cnf`, so we keep it. The only
   flags forced off are inherent to static linking and lose no functionality:
-  `no-shared` (we ship one static binary) and `no-module` (engines/providers
+  `no-shared` (we ship one self-contained binary) and `no-module` (engines/providers
   can't be `dlopen`ed from a static musl binary, so they're compiled in instead
   — e.g. the legacy algorithms are still reachable with `-provider legacy`).
