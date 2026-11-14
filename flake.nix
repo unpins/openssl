@@ -16,8 +16,8 @@
   # host that has none (still overridable via OPENSSL_CONF / SSL_CERT_FILE /
   # SSL_CERT_DIR / UNPIN_CA_FALLBACK), re-enable Certificate Transparency, and
   # drop the legacy `c_rehash` shim — is single-sourced in lib.retargetOpenssl and
-  # applied by the engine scope's native-overlay, NOT here (see the `let` below
-  # and that file for the full rationale).
+  # applied by the engine scope's native-overlay/openssl.nix, NOT here (see that
+  # file for the full rationale).
   #
   # Windows: a single `openssl.exe` cross-built for mingw-w64 by the engine
   # (openssl is portable C). The static cross produces a PE32+ that imports only
@@ -34,14 +34,8 @@
   outputs = { self, unpins-lib }:
     let
       lib = unpins-lib.lib;
-      # The packaging delta (retarget OPENSSLDIR/ENGINESDIR/MODULESDIR off
-      # /nix/store, re-enable CT, drop c_rehash) is single-sourced in
-      # lib.retargetOpenssl and applied ONCE per platform by the engine scope's
-      # native-overlay/openssl.nix. So the native build below just RECEIVES the
-      # already-retargeted openssl, built via the unpin-llvm engine — the very same
-      # derivation engine consumers like dnsutils link, so there is one openssl drv
-      # and this package adds no recipe of its own. The engine's mingw scope has
-      # no such overlay, so windowsBuild applies the shared recipe directly.
+      # The engine's mingw scope has no openssl overlay, so windowsBuild
+      # applies lib.retargetOpenssl directly.
     in
     lib.mkStandaloneFlake {
       inherit self;
