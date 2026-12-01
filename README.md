@@ -57,7 +57,6 @@ The [Releases](https://github.com/unpins/openssl/releases) page has standalone b
 
 ## Build notes
 
-- **Windows:** built with mingw-w64.
 - **Only the `openssl` binary ships.** nixpkgs also installs `c_rehash`, a Perl
   script with a `/nix/store` shebang that can't run standalone — it's dropped;
   `openssl rehash` does the same job.
